@@ -77,7 +77,7 @@ def issue_book(serial_no):
     db.session.commit()
     return render_template('confirmation.html', message="Book Issued Successfully")
 
-# TRANSACTION: RETURN BOOK & FINE (Instruction: Check Fine Paid checkbox)
+
 @app.route('/return_book', methods=['POST'])
 def return_book():
     sn = request.form.get('serial_no')
