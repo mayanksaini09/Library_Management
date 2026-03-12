@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pay Fine - Library ERP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav><a href="/admin_home">Home</a> | <a href="/logout">Log Out</a></nav>
+    <div class="container">
+        <h2>Pay Fine</h2>
+        <form action="/confirm_return" method="post">
+            <input type="hidden" name="serial_no" value="{{ book.serial_no }}">
+            
+            <p><strong>Book:</strong> {{ book.name }}</p>
+            <p><strong>Fine Calculated:</strong> {{ fine_amount }}</p>
+            
+            <div class="input-group">
+                <label>
+                    <input type="checkbox" name="fine_paid" value="yes">
+                    Fine Paid (Check to confirm)
+                </label>
+            </div>
+            
+            <div class="input-group">
+                <label>Remarks:</label>
+                <textarea name="remarks"></textarea>
+            </div>
+            
+            <button type="submit">Confirm Return</button>
+            <a href="/admin_home" class="btn-cancel">Cancel</a>
+        </form>
+        
+        {% if error %}
+        <p class="error" style="color:red;">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>

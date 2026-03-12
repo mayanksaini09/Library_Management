@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Master List of Books</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav><a href="/admin_home">Home</a> | <a href="/logout">Log Out</a></nav>
+    <h2>Master List of Books</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Serial No</th>
+                <th>Name of Book</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Cost</th>
+                <th>Procurement Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.serial_no }}</td>
+                <td>{{ book.name }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.category }}</td>
+                <td>{{ book.status }}</td>
+                <td>{{ book.cost }}</td>
+                <td>{{ book.procurement_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book/Movie - Library ERP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav><a href="/admin_home">Home</a> | <a href="/logout">Log Out</a></nav>
+    <div class="container">
+        <h2>Add Book or Movie</h2>
+        <form action="/add_book_action" method="post">
+            <div class="input-group">
+                <label>Category Type:</label>
+                <input type="radio" name="type" value="Book" checked> Book
+                <input type="radio" name="type" value="Movie"> Movie
+            </div>
+            
+            <div class="input-group">
+                <label>Name (Mandatory):</label>
+                <input type="text" name="name" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Author/Director:</label>
+                <input type="text" name="author" required>
+            </div>
+
+            <div class="input-group">
+                <label>Serial Number:</label>
+                <input type="text" name="serial_no" placeholder="e.g. SCB000001" required>
+            </div>
+
+            <div class="input-group">
+                <label>Date of Procurement:</label>
+                <input type="date" name="procurement_date" required>
+            </div>
+
+            <div class="input-group">
+                <label>Quantity:</label>
+                <input type="number" name="quantity" value="1" min="1">
+            </div>
+
+            <button type="submit">Add to Master List</button>
+        </form>
+    </div>
+</body>
+</html>

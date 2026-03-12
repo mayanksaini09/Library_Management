@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav><a href="/admin_home">Home</a> | <a href="/logout">Log Out</a></nav>
+    <h2>Book Availability</h2>
+    <form action="/issue_selected" method="post">
+        <table>
+            <thead>
+                <tr>
+                    <th>Book Name</th>
+                    <th>Author</th>
+                    <th>Serial Number</th>
+                    <th>Available</th>
+                    <th>Select to Issue</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.name }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.serial_no }}</td>
+                    <td>{{ "Y" if book.status == "Available" else "N" }}</td>
+                    <td>
+                        {% if book.status == "Available" %}
+                        <input type="radio" name="selected_book" value="{{ book.serial_no }}">
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <br>
+        <label>Member ID:</label>
+        <input type="text" name="member_id" placeholder="Enter Member ID" required>
+        <button type="submit">Confirm Issue</button>
+    </form>
+</body>
+</html>

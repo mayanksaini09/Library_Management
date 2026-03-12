@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <span>Chart</span> | <span>Admin Home</span> | <a href="/logout">Log Out</a>
+    </nav>
+    <div class="menu-grid">
+        <div class="card">
+            <h3>Maintenance</h3>
+            <a href="/add_book">Add Book/Movie</a><br>
+            <a href="/add_membership">Add Membership</a>
+        </div>
+        <div class="card">
+            <h3>Reports</h3>
+            <a href="/master_list">Master List of Books</a><br>
+            <a href="/active_issues">Active Issues</a>
+        </div>
+        <div class="card">
+            <h3>Transactions</h3>
+            <a href="/search">Book Availability</a><br>
+            <a href="/return_book">Return Book</a>
+        </div>
+    </div>
+</body>
+</html>

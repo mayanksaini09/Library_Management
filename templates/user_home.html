@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Home - Library ERP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="#">Chart</a> | <strong>User Home Page</strong>
+        </div>
+        <div class="nav-right">
+            <a href="/logout">Log Out</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Welcome, User</h2>
+        
+        <div class="menu-grid">
+            <div class="card">
+                <h3>Reports</h3>
+                <ul>
+                    <li><a href="/master_list_books">Master List of Books</a></li>
+                    <li><a href="/master_list_movies">Master List of Movies</a></li>
+                    <li><a href="/active_issues">Active Issues</a></li>
+                    <li><a href="/overdue_returns">Overdue Returns</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Transactions</h3>
+                <ul>
+                    <li><a href="/search">Book Availability / Search</a></li>
+                    <li><a href="/issue_book">Issue Book</a></li>
+                    <li><a href="/return_book">Return Book</a></li>
+                    <li><a href="/pay_fine">Pay Fine</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="details-section">
+            <h3>Product Category Reference</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code No From</th>
+                        <th>Code No To</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SC(B/M)000001</td>
+                        <td>SC(B/M)000004</td>
+                        <td>Science</td>
+                    </tr>
+                    <tr>
+                        <td>EC(B/M)000001</td>
+                        <td>EC(B/M)000004</td>
+                        <td>Economics</td>
+                    </tr>
+                    <tr>
+                        <td>FC(B/M)000001</td>
+                        <td>FC(B/M)000004</td>
+                        <td>Fiction</td>
+                    </tr>
+                    <tr>
+                        <td>CH(B/M)000001</td>
+                        <td>CH(B/M)000004</td>
+                        <td>Children</td>
+                    </tr>
+                    <tr>
+                        <td>PD(B/M)000001</td>
+                        <td>PD(B/M)000004</td>
+                        <td>Personal Development</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>Note: Home will take you back to this User Home Page.</p>
+    </footer>
+</body>
+</html>

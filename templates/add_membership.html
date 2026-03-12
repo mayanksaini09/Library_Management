@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Membership - Library ERP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav><a href="/admin_home">Home</a> | <a href="/logout">Log Out</a></nav>
+    <div class="container">
+        <h2>Add New Membership</h2>
+        <form action="/add_member_action" method="post">
+            <div class="input-group">
+                <label>First Name:</label>
+                <input type="text" name="fname" required>
+            </div>
+            <div class="input-group">
+                <label>Last Name:</label>
+                <input type="text" name="lname" required>
+            </div>
+            <div class="input-group">
+                <label>Aadhar Card No:</label>
+                <input type="text" name="aadhar" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Membership Duration:</label><br>
+                <input type="radio" name="duration" value="6" checked> Six Months
+                <input type="radio" name="duration" value="12"> One Year
+                <input type="radio" name="duration" value="24"> Two Years
+            </div>
+
+            <button type="submit">Create Membership</button>
+        </form>
+    </div>
+</body>
+</html>
